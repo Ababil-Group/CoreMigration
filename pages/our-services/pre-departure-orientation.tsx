@@ -37,7 +37,7 @@ export default function PreDepartureOrientation() {
     return (
         <>
             <Head>
-                <title>Pre-Departure Orientation - Lucru Manpower</title>
+                <title>Pre-Departure Orientation - Core Migration Manpower</title>
                 <meta name="description" content="Mandatory pre-departure training and orientation to ensure candidates are culturally and professionally prepared for overseas deployment." />
             </Head>
 

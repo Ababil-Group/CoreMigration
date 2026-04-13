@@ -37,7 +37,7 @@ export default function SpecializedHeadhunting() {
     return (
         <>
             <Head>
-                <title>Specialized Headhunting - Lucru Manpower</title>
+                <title>Specialized Headhunting - Core Migration Manpower</title>
                 <meta name="description" content="Executive search and specialized headhunting services for senior and niche roles." />
             </Head>
 

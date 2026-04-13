@@ -10,8 +10,11 @@ export default function HireTalent() {
   return (
     <>
       <Head>
-        <title>Hire Manpower - Lucru</title>
-        <meta name="description" content="Partner with Lucru for premium manpower solutions. Access pre-vetted global talent for direct recruitment and bulk manpower deployment needs." />
+        <title>Hire Manpower - Core Migration</title>
+        <meta
+          name="description"
+          content="Partner with Core Migration for premium manpower solutions. Access pre-vetted global talent for direct recruitment and bulk manpower deployment needs."
+        />
       </Head>
       <main className="min-h-screen bg-white">
         <HireTalentHero />
@@ -33,8 +36,7 @@ export default function HireTalent() {
           <MobileAppSection />
         </div>
 
-        <div data-aos="fade-up">
-        </div>
+        <div data-aos="fade-up"></div>
       </main>
     </>
   );

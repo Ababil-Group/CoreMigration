@@ -8,7 +8,7 @@ export default function ContactHero() {
       <div className="absolute inset-0">
         <Image
           src="https://images.pexels.com/photos/888276/pexels-photo-888276.jpeg"
-          alt="Contact Lucru"
+          alt="Contact Core Migration"
           fill sizes="100vw"
           className="object-cover"
           priority

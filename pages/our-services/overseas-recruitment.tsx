@@ -50,7 +50,7 @@ export default function OverseasRecruitment() {
     return (
         <>
             <Head>
-                <title>Overseas Recruitment - Lucru Manpower</title>
+                <title>Overseas Recruitment - Core Migration Manpower</title>
                 <meta name="description" content="End-to-end overseas recruitment from South Asia to the world. We specialize in deploying top talent to Middle Eastern and global markets." />
             </Head>
 
@@ -76,7 +76,7 @@ export default function OverseasRecruitment() {
                                     For decades, South Asia has been the engine room of global development. However, harnessing this talent requires navigating complex regulatory frameworks, local customs, and rigorous verification processes.
                                 </p>
                                 <p className="text-gray-600 mb-8 leading-relaxed">
-                                    Lucru manages the entire recruitment lifecycle—from executing your initial Demand Letter and orchestrating nationwide advertising, to coordinating trade tests, GAMCA Wafid medical checks, and final deployment. We ensure that you receive competent workers who are legally cleared and culturally prepared for the demands of working abroad.
+                                    Core Migration manages the entire recruitment lifecycle—from executing your initial Demand Letter and orchestrating nationwide advertising, to coordinating trade tests, GAMCA Wafid medical checks, and final deployment. We ensure that you receive competent workers who are legally cleared and culturally prepared for the demands of working abroad.
                                 </p>
 
                                 <Link

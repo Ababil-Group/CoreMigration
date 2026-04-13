@@ -83,7 +83,7 @@ export default function MainHeader() {
                 <Link href="/" className="flex items-center" aria-label="Lucru home">
                     <Image
                         src={logo}
-                        alt="Lucru"
+                        alt="Core Migration"
                         priority
                         className="h-10 md:h-12 w-auto"
                     />
@@ -154,7 +154,7 @@ export default function MainHeader() {
                         <Link href="/" aria-label="Lucru home" onClick={() => setIsMobileMenuOpen(false)}>
                             <Image
                                 src={logo}
-                                alt="Lucru"
+                                alt="Core Migration"
                                 priority
                                 className="h-10 w-auto"
                             />

@@ -38,7 +38,7 @@ export default function VisaProcessing() {
     return (
         <>
             <Head>
-                <title>Visa Processing & Emigration - Lucru Manpower</title>
+                <title>Visa Processing & Emigration - Core Migration Manpower</title>
                 <meta name="description" content="Expert handling of overseas work visas, GAMCA medicals, embassy attestations, and emigration clearances (BMET)." />
             </Head>
 

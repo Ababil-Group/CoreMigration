@@ -32,7 +32,7 @@ export default function DocumentAttestation() {
     return (
         <>
             <Head>
-                <title>Document Attestation - Lucru Manpower</title>
+                <title>Document Attestation - Core Migration Manpower</title>
                 <meta name="description" content="Fast and reliable document attestation services for foreign embassies, Ministry of Foreign Affairs, and Notary Public." />
             </Head>
 
