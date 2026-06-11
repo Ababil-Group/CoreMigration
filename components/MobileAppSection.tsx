@@ -1,8 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { useLanguage } from "@/context/LanguageContext";
 
 const GlobalCTA = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="relative w-full bg-brand-dark py-16 md:py-24 overflow-hidden">
       {/* Background accent */}
@@ -16,13 +19,11 @@ const GlobalCTA = () => {
           {/* Text Content */}
           <div className="w-full md:w-2/3 text-center md:text-left">
             <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-serif mb-4 md:mb-6">
-              Ready to Take the{" "}
-              <span className="italic text-brand-primary">Next Step?</span>
+              {t("Ready to Take the")}{" "}
+              <span className="italic text-brand-primary">{t("Next Step?")}</span>
             </h2>
             <p className="text-gray-300 text-sm md:text-base lg:text-lg max-w-2xl mx-auto md:mx-0 leading-relaxed">
-              Whether you are seeking global career opportunities or looking for
-              reliable international hiring solutions, Core Migration is here to
-              guide you every step of the way.
+              {t("Whether you are seeking global career opportunities or looking for reliable international hiring solutions, Core Migration is here to guide you every step of the way.")}
             </p>
           </div>
 
@@ -31,13 +32,13 @@ const GlobalCTA = () => {
             <Link
               href="/contact-us"
               className="w-full sm:w-auto flex items-center justify-center bg-brand-primary text-white px-8 py-3.5 text-sm font-bold tracking-widest uppercase hover:bg-brand-primary/90 transition-colors">
-              Get in Touch
+              {t("Get in Touch")}
               <ArrowRightIcon className="w-4 h-4 ml-2 stroke-2" />
             </Link>
             <Link
               href="/vacancies"
               className="w-full sm:w-auto flex items-center justify-center bg-transparent border border-white/30 text-white px-8 py-3.5 text-sm font-bold tracking-widest uppercase hover:bg-white/10 transition-colors">
-              View Vacancies
+              {t("View Vacancies")}
             </Link>
           </div>
         </div>

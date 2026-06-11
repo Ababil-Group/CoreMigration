@@ -4,15 +4,18 @@ import AboutIntro from "@/components/AboutIntro";
 import AboutServices from "@/components/AboutServices";
 import AboutValues from "@/components/AboutValues";
 import MobileAppSection from "@/components/MobileAppSection";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function AboutUs() {
+  const { t } = useLanguage();
+
   return (
     <>
       <Head>
-        <title>About Us - Core Migration</title>
+        <title>{t("About Us - Core Migration")}</title>
         <meta
           name="description"
-          content="Discover Core Migration — a premier international recruitment agency connecting exceptional talent with visionary employers across 30+ countries."
+          content={t("Discover Core Migration — a premier international recruitment agency connecting exceptional talent with visionary employers across 30+ countries.")}
         />
       </Head>
       <main className="min-h-screen bg-white">

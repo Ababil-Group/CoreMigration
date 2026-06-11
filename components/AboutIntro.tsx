@@ -1,4 +1,5 @@
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const stats = [
   {
@@ -24,6 +25,8 @@ const stats = [
 ];
 
 export default function AboutIntro() {
+  const { t } = useLanguage();
+
   return (
     <section className="bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 py-20 md:py-28">
@@ -32,13 +35,13 @@ export default function AboutIntro() {
           data-aos="fade-up">
           <div className="lg:w-5/12">
             <p className="text-xs font-bold tracking-[0.25em] text-brand-primary uppercase mb-4">
-              WHO WE ARE
+              {t("WHO WE ARE")}
             </p>
             <h2
               className="text-4xl md:text-[3.2rem] leading-tight text-brand-primary font-light"
               style={{ fontFamily: "var(--font-playfair-display), serif" }}>
-              A Commitment to
-              <span className="italic">Better careers</span>
+              {t("A Commitment to")}{" "}
+              <span className="italic">{t("Better careers")}</span>
             </h2>
           </div>
 
@@ -46,22 +49,10 @@ export default function AboutIntro() {
             <p
               className="text-gray-700 text-base md:text-lg leading-relaxed mb-6"
               style={{ fontFamily: "var(--font-playfair-display), serif" }}>
-              Core Migration is a premier international recruitment and manpower
-              solutions company connecting leading global employers with
-              exceptional talent from South Asia. With a strong operational
-              network across 30+ countries, we have successfully placed over
-              50,000 professionals in roles that transform businesses and change
-              lives.
+              {t("Core Migration is a premier international recruitment and manpower solutions company connecting leading global employers with exceptional talent from South Asia. With a strong operational network across 30+ countries, we have successfully placed over 50,000 professionals in roles that transform businesses and change lives.")}
             </p>
             <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-              From healthcare and engineering to hospitality, construction, and
-              IT, our specialist recruiters understand the unique demands of
-              every industry we serve. We do more than fill vacancies — we build
-              long-term workforce partnerships that drive growth, performance,
-              and success for both employers and candidates. Our end-to-end
-              recruitment solutions — including sourcing, vetting, trade
-              testing, visa processing, and pre-departure preparation — set a
-              benchmark for excellence in global manpower deployment.
+              {t("From healthcare and engineering to hospitality, construction, and IT, our specialist recruiters understand the unique demands of every industry we serve. We do more than fill vacancies — we build long-term workforce partnerships that drive growth, performance, and success for both employers and candidates. Our end-to-end recruitment solutions — including sourcing, vetting, trade testing, visa processing, and pre-departure preparation — set a benchmark for excellence in global manpower deployment.")}
             </p>
           </div>
         </div>
@@ -85,10 +76,10 @@ export default function AboutIntro() {
                 </span>
                 <div className="flex flex-col">
                   <span className="text-xs font-bold tracking-wider text-gray-800 uppercase">
-                    {stat.unit}
+                    {t(stat.unit)}
                   </span>
                   <span className="text-xs text-gray-400 tracking-wider uppercase">
-                    {stat.label}
+                    {t(stat.label)}
                   </span>
                 </div>
               </div>

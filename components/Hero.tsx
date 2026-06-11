@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, Autoplay } from "swiper/modules";
 import type { Swiper as SwiperClass } from "swiper";
+import { useLanguage } from "@/context/LanguageContext";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
@@ -43,6 +44,7 @@ export default function Hero() {
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null,
   );
+  const { t } = useLanguage();
 
   return (
     <div className="relative w-full h-dvh overflow-hidden bg-gray-900">
@@ -109,17 +111,17 @@ export default function Hero() {
                     key={`active-${i}`}
                     className="animate-slide-up-fade flex flex-col items-center text-center md:items-start md:text-left">
                     <p className="text-white/90 text-[10px] md:text-lg uppercase tracking-wider mb-2">
-                      {data.title}
+                      {t(data.title)}
                     </p>
                     <p className="text-3xl md:text-5xl lg:text-6xl text-white leading-tight mb-4">
-                      {data.surtitle}
+                      {t(data.surtitle)}
                     </p>
                     {data.link && (
                       <a
                         href={data.link}
                         className="mt-2 inline-flex items-center justify-center px-6 py-2.5 border border-white text-white text-sm font-bold uppercase tracking-wider hover:bg-white hover:text-brand-dark transition-colors duration-300 pointer-events-auto"
                         onClick={(e) => e.stopPropagation()}>
-                        Explore Opportunities
+                        {t("Explore Opportunities")}
                       </a>
                     )}
                   </div>
@@ -128,7 +130,7 @@ export default function Hero() {
                     key={`inactive-${i}`}
                     className="animate-slide-up-fade flex flex-col items-center text-center md:items-start md:text-left">
                     <p className="text-white text-[10px] md:text-xl uppercase tracking-wider">
-                      {data.title}
+                      {t(data.title)}
                     </p>
                   </div>
                 )}

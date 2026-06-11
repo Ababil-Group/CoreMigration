@@ -4,6 +4,7 @@ import { Navigation } from "swiper/modules";
 import type { Swiper as SwiperCore } from "swiper";
 import Image from "next/image";
 import { ChevronRightIcon, ChevronLeftIcon } from "@heroicons/react/24/outline";
+import { useLanguage } from "@/context/LanguageContext";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -61,13 +62,25 @@ export default function LucruWayOfLife() {
     setActiveVideo(activeVideo === id ? null : id);
   };
 
+  const { t } = useLanguage();
+
   return (
     <section className="w-full bg-white py-16 md:py-24 overflow-hidden">
       <div className="md:px-20 px-4 md:pl-10 mb-8 md:mb-8 flex flex-col md:flex-row md:items-center justify-between mx-auto max-w-425">
         <h2
           className="text-3xl md:text-3xl text-center md:text-left w-full md:w-auto text-brand-dark font-light tracking-tight"
           style={{ fontFamily: "var(--font-playfair-display), serif" }}>
-          The Core <span className="italic">Migration</span> Process
+          {(() => {
+            const text = t("The Core Migration Process");
+            const parts = text.split("Migration");
+            return (
+              <>
+                {parts[0]}
+                <span className="italic">Migration</span>
+                {parts[1]}
+              </>
+            );
+          })()}
         </h2>
         {/* Navigation Arrows */}
         <div className="hidden md:flex items-center gap-4 mt-4 md:mt-0">
@@ -126,7 +139,7 @@ export default function LucruWayOfLife() {
                       <div className="absolute inset-0 bg-linear-to-t from-brand-dark/80 via-brand-dark/20 to-transparent" />
                       <div className="absolute bottom-12 left-12 max-w-[70%] z-10">
                         <h3 className="text-white text-[28px] md:text-3xl font-extrabold font-sans tracking-wide leading-tight">
-                          {slide.main.title}
+                          {t(slide.main.title)}
                         </h3>
                       </div>
                       <div className="absolute bottom-12 right-12 z-20">
@@ -146,7 +159,7 @@ export default function LucruWayOfLife() {
                     <div
                       className={`absolute top-0 w-1/2 h-full flex flex-col justify-end p-8 md:p-12 transition-all duration-700 ease-in-out z-10 ${activeVideo === slide.topRight.id ? "left-[-50%] opacity-0" : "left-0 opacity-100"}`}>
                       <h3 className="text-brand-dark text-[20px] md:text-2xl font-bold font-sans pr-6">
-                        {slide.topRight.title}
+                        {t(slide.topRight.title)}
                       </h3>
                     </div>
 
@@ -217,7 +230,7 @@ export default function LucruWayOfLife() {
                     <div
                       className={`absolute top-0 w-1/2 h-full flex flex-col justify-end p-8 md:p-12 transition-all duration-700 ease-in-out z-10 ${activeVideo === slide.bottomRight.id ? "right-[-50%] opacity-0" : "right-0 opacity-100"}`}>
                       <h3 className="text-brand-dark text-[20px] md:text-2xl font-bold font-sans pr-6">
-                        {slide.bottomRight.title}
+                        {t(slide.bottomRight.title)}
                       </h3>
                     </div>
                   </div>

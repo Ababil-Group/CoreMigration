@@ -5,9 +5,11 @@ import { EnvelopeIcon } from "@heroicons/react/24/outline";
 import FooterSitemap from "./FooterSitemap";
 // import SocialLinks from "./SocialLinks";
 import { MdEmail } from "react-icons/md";
+import { useLanguage } from "@/context/LanguageContext";
 
 const FooterBottomBar = () => {
   const [isSitemapOpen, setIsSitemapOpen] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <div className="w-full hidden lg:flex flex-col">
@@ -15,7 +17,7 @@ const FooterBottomBar = () => {
         <div className="max-w-350 mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-0 mt-1">
           <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-left">
             <span className="text-[11px] font-semibold tracking-wide mt-1">
-              © Copyright 2026 Core Migration All rights reserved.
+              {t("© Copyright 2026 Core Migration All rights reserved.")}
             </span>
             <span className="hidden sm:inline text-white/30">|</span>
             {/* <SocialLinks
@@ -39,14 +41,14 @@ const FooterBottomBar = () => {
               className="flex items-center gap-2 group hover:opacity-80 transition-opacity">
               <EnvelopeIcon className="w-3.75 h-3.75 stroke-2 text-[#8fa0a8]" />
               <span className="text-[11px] font-bold tracking-widest">
-                ENQUIRE NOW
+                {t("ENQUIRE NOW")}
               </span>
             </a>
 
             <button
               onClick={() => setIsSitemapOpen(!isSitemapOpen)}
               className="border border-white hover:bg-white hover:text-[#001f2a] transition-colors duration-300 px-6 py-2.5 text-[11px] font-bold tracking-[0.15em] uppercase ml-0 sm:ml-4 cursor-pointer">
-              {isSitemapOpen ? "COLLAPSE SITEMAP -" : "EXPAND SITEMAP +"}
+              {isSitemapOpen ? t("COLLAPSE SITEMAP -") : t("EXPAND SITEMAP +")}
             </button>
           </div>
         </div>

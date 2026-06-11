@@ -4,15 +4,18 @@ import WorldOfLucru from "@/components/WorldOfLucru";
 import OurNewLaunches from "@/components/OurNewLaunches";
 import LucruWayOfLife from "@/components/LucruWayOfLife";
 import MobileAppSection from "@/components/MobileAppSection";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Home() {
+  const { t } = useLanguage();
+
   return (
     <>
       <Head>
-        <title>Core Migration - Global Manpower Solutions</title>
+        <title>{t("Core Migration - Global Manpower Solutions")}</title>
         <meta
           name="description"
-          content="Core Migration - Premier Overseas Recruitment and Manpower Agency"
+          content={t("Core Migration - Premier Overseas Recruitment and Manpower Agency")}
         />
       </Head>
       <main className="min-h-screen bg-zinc-50 dark:bg-black overflow-hidden">

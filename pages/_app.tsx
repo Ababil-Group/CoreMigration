@@ -7,6 +7,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import FooterBottomBar from "@/components/FooterBottomBar";
 import SimpleFooter from "@/components/SimpleFooter";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -23,12 +24,14 @@ export default function App({ Component, pageProps }: AppProps) {
   }, []);
 
   return (
-    <div className={`${montserrat.variable} font-sans`}>
-      {/* <TopHeader /> */}
-      <MainHeader />
-      <Component {...pageProps} />
-      <FooterBottomBar />
-      <SimpleFooter />
-    </div>
+    <LanguageProvider>
+      <div className={`${montserrat.variable} font-sans`}>
+        {/* <TopHeader /> */}
+        <MainHeader />
+        <Component {...pageProps} />
+        <FooterBottomBar />
+        <SimpleFooter />
+      </div>
+    </LanguageProvider>
   );
 }

@@ -6,6 +6,7 @@ import React, { useEffect, useState } from "react";
 import ApplyModal from "@/components/ApplyModal";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import axios from "axios";
+import { useLanguage } from "@/context/LanguageContext";
 
 // 10 dummy data items
 const dummyJobs: JobData[] = [
@@ -196,6 +197,7 @@ export default function FindJobs() {
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedJob, setSelectedJob] = useState<JobData | null>(null);
+  const { t } = useLanguage();
 
   const handleApplyClick = (job: JobData) => {
     setSelectedJob(job);
@@ -233,10 +235,10 @@ export default function FindJobs() {
   return (
     <>
       <Head>
-        <title>Featured Jobs - Core Migration</title>
+        <title>{t("Featured Jobs - Core Migration")}</title>
         <meta
           name="description"
-          content="Discover Core Migration's newest overseas job openings and career opportunities."
+          content={t("Discover Core Migration's newest overseas job openings and career opportunities.")}
         />
       </Head>
       <main className="min-h-screen bg-gray-50">
@@ -249,13 +251,11 @@ export default function FindJobs() {
             <h2
               className="text-4xl md:text-5xl text-brand-dark font-light mb-6"
               style={{ fontFamily: "var(--font-playfair-display), serif" }}>
-              Explore Global
-              <span className="italic">Career Opportunities</span>
+              {t("Explore Global")}{" "}
+              <span className="italic">{t("Career Opportunities")}</span>
             </h2>
             <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-              Our handpicked selection of top-tier international career
-              opportunities, inviting you to take the next big step in your
-              professional journey.
+              {t("Our handpicked selection of top-tier international career opportunities, inviting you to take the next big step in your professional journey.")}
             </p>
           </div>
 

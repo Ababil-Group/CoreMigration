@@ -1,5 +1,6 @@
 import React from "react";
 import PropertyCarousel, { CardData } from "./PropertyCarousel";
+import { useLanguage } from "@/context/LanguageContext";
 
 const cardsData: CardData[] = [
   {
@@ -204,16 +205,24 @@ const cardsData: CardData[] = [
 ];
 
 export default function WorldOfLucru() {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = React.useState<"URGENT" | "ACTIVE">(
     "URGENT",
   );
 
   const filteredCards = cardsData.filter((card) => card.status === activeTab);
 
+  const translatedCards = filteredCards.map((card) => ({
+    ...card,
+    title: t(card.title),
+    subtitle: t(card.subtitle),
+    description: t(card.description),
+  }));
+
   const titleNode = (
     <>
-      <span className="italic">Popular Destinations &</span>{" "}
-      <span className="font-bold">Opportunities</span>
+      <span className="italic">{t("Popular Destinations &")}</span>{" "}
+      <span className="font-bold">{t("Opportunities")}</span>
     </>
   );
 
@@ -222,12 +231,12 @@ export default function WorldOfLucru() {
       <button
         onClick={() => setActiveTab("URGENT")}
         className={`transition-colors cursor-pointer ${activeTab === "URGENT" ? "text-brand-dark" : "text-gray-400 hover:text-brand-primary"}`}>
-        URGENT
+        {t("URGENT")}
       </button>
       <button
         onClick={() => setActiveTab("ACTIVE")}
         className={`transition-colors cursor-pointer ${activeTab === "ACTIVE" ? "text-brand-dark" : "text-gray-400 hover:text-brand-primary"}`}>
-        ACTIVE
+        {t("ACTIVE")}
       </button>
     </div>
   );
@@ -236,7 +245,7 @@ export default function WorldOfLucru() {
     <PropertyCarousel
       titleNode={titleNode}
       headerActionNode={headerAction}
-      cards={filteredCards}
+      cards={translatedCards}
       hoverBgColorClassName="bg-[#2F9BA0]/95"
       navigationPosition="sides"
     />

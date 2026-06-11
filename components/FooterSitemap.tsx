@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
 
 type LinkItem = { text: string; href: string };
 type SubSection = { title: string; links: LinkItem[] };
@@ -60,23 +61,25 @@ const sitemapData: SitemapColumn[] = [
   },
 ];
 
-const renderLinks = (links: { text: string; href: string }[]) => {
-  return (
-    <ul className="flex flex-col gap-2.5 mt-3">
-      {links.map((link, idx) => (
-        <li key={idx}>
-          <Link
-            href={link.href}
-            className="text-[#888888] hover:text-[#006A80] transition-colors text-[13px] font-medium block">
-            {link.text}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-};
-
 const FooterSitemap = () => {
+  const { t } = useLanguage();
+
+  const renderLinks = (links: { text: string; href: string }[]) => {
+    return (
+      <ul className="flex flex-col gap-2.5 mt-3">
+        {links.map((link, idx) => (
+          <li key={idx}>
+            <Link
+              href={link.href}
+              className="text-[#888888] hover:text-[#006A80] transition-colors text-[13px] font-medium block">
+              {t(link.text)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
+  };
+
   return (
     <div className="w-full max-w-350 mx-auto px-6 md:px-12 py-10 lg:py-16">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12">
@@ -86,7 +89,7 @@ const FooterSitemap = () => {
             className="flex flex-col border-[#e8e8e8] sm:border-l sm:pl-6 first:border-l-0 first:pl-0">
             {column.title && (
               <h4 className="text-[#006A80] font-bold text-[15px] leading-tight mt-1">
-                {column.title}
+                {t(column.title)}
               </h4>
             )}
 
@@ -94,11 +97,11 @@ const FooterSitemap = () => {
             {column.title === "Company Location" ? (
               <div className="flex flex-col gap-2.5 mt-3">
                 <p className="text-[#888888] text-[13px] font-medium">
-                  Core Migration
+                  {t("Core Migration")}
                 </p>
                 <div>
-                  <p className="text-[#888888] text-[13px] font-medium">
-                    Registered Office (UK):
+                  <p className="text-[#888888] text-[13px] font-medium font-semibold">
+                    {t("Registered Office (UK):")}
                   </p>
                   <p className="text-[#888888] text-[13px] font-medium leading-relaxed">
                     176 Crossbank Street
@@ -109,8 +112,8 @@ const FooterSitemap = () => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[#888888] text-[13px] font-medium">
-                    Corporate Office (UAE):
+                  <p className="text-[#888888] text-[13px] font-medium font-semibold">
+                    {t("Corporate Office (UAE):")}
                   </p>
                   <p className="text-[#888888] text-[13px] font-medium leading-relaxed">
                     Level 23, Boulevard Plaza 2
@@ -133,7 +136,7 @@ const FooterSitemap = () => {
                       <div key={subIdx}>
                         {sub.title && (
                           <h4 className="text-[#006A80] font-bold text-[15px] leading-tight">
-                            {sub.title}
+                            {t(sub.title)}
                           </h4>
                         )}
                         {sub.links &&

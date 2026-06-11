@@ -6,6 +6,7 @@ import type { Swiper as SwiperCore } from 'swiper';
 import { ChevronRightIcon, ChevronLeftIcon } from '@heroicons/react/24/outline';
 import JobCard, { JobData } from './JobCard';
 import ApplyModal from './ApplyModal';
+import { useLanguage } from '@/context/LanguageContext';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -85,6 +86,7 @@ export default function OurNewLaunches() {
   const swiperRef = useRef<SwiperCore | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedJob, setSelectedJob] = useState<JobData | null>(null);
+  const { t } = useLanguage();
 
   const handleApplyClick = (job: JobData) => {
     setSelectedJob(job);
@@ -102,7 +104,7 @@ export default function OurNewLaunches() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 md:mb-12 pr-14 ps-6 md:ps-0">
           <div className="text-3xl md:text-3xl text-center md:text-left w-full md:w-auto text-brand-dark font-light tracking-tight" style={{ fontFamily: 'var(--font-playfair-display), serif' }}>
-            <span className="italic">Latest</span> Vacancies
+            <span className="italic">{t("Latest")}</span> {t("Vacancies")}
           </div>
 
           <div className="flex items-center justify-center w-full md:w-auto md:justify-end gap-6 mt-4 md:mt-0">
@@ -122,7 +124,7 @@ export default function OurNewLaunches() {
             </div>
             <div className="scale-90 origin-center md:scale-100">
               <Link href="/vacancies" className="border border-brand-dark text-brand-dark px-6 py-2 text-xs font-bold tracking-widest uppercase hover:bg-brand-dark hover:text-white transition-colors">
-                VIEW ALL VACANCIES
+                {t("VIEW ALL VACANCIES")}
               </Link>
             </div>
           </div>
