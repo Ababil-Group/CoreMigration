@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { EnvelopeIcon } from "@heroicons/react/24/outline";
 import FooterSitemap from "./FooterSitemap";
-// import SocialLinks from "./SocialLinks";
+import SocialLinks from "./SocialLinks";
 import { MdEmail } from "react-icons/md";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -20,10 +20,10 @@ const FooterBottomBar = () => {
               {t("© Copyright 2026 Core Migration All rights reserved.")}
             </span>
             <span className="hidden sm:inline text-white/30">|</span>
-            {/* <SocialLinks
-              className="text-[#8fa0a8]"
-              iconClassName="w-3.5 h-3.5 hover:text-white transition-colors"
-            /> */}
+            <SocialLinks
+              className="text-white"
+              iconClassName="w-3.5 h-3.5 hover:text-[#8fa0a8] transition-colors"
+            />
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-8 lg:gap-10 mt-2 lg:mt-0">

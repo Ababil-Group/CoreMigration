@@ -19,7 +19,9 @@ export default function ContactFormSection() {
                 {t("Let's talk about things!")}
               </h2>
               <p className="text-gray-600 leading-relaxed">
-                {t("Whether you're looking for top talent or your next career opportunity, our dedicated team is ready to assist you. Drop us a line or call us directly.")}
+                {t(
+                  "Whether you're looking for top talent or your next career opportunity, our dedicated team is ready to assist you. Drop us a line or call us directly.",
+                )}
               </p>
             </div>
 
@@ -33,7 +35,7 @@ export default function ContactFormSection() {
                     {t("Registered Office (UK)")}
                   </h3>
                   <p className="text-gray-600 mt-1">
-                    176 Crossbank Street Oldham, England OL8 1HE
+                    176 Crossbank Street, Oldham, England, OL8 1HE
                   </p>
                 </div>
               </div>
@@ -57,7 +59,9 @@ export default function ContactFormSection() {
                   <EnvelopeIcon className="w-6 h-6 text-[#008F5D]" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">{t("Email Address")}</h3>
+                  <h3 className="font-semibold text-gray-900">
+                    {t("Email Address")}
+                  </h3>
                   <Link href="mailto:info@coremigration.eu">
                     <p className="text-gray-600 mt-1">info@coremigration.eu</p>
                   </Link>
