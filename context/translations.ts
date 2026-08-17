@@ -1,4 +1,4 @@
-export type Locale = 'en' | 'mk' | 'sr' | 'el' | 'ro';
+export type Locale = 'en' | 'mk' | 'sr' | 'el' | 'ro' | 'bg' | 'be' | 'bs' | 'tr' | 'hr' | 'sl' | 'sk';
 
 export const translations: Record<Locale, Record<string, string>> = {
   en: {}, // Default fallback
