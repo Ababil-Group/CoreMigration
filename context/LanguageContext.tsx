@@ -27,7 +27,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     // 1. Check if preference already exists in localStorage
     const savedLocale = localStorage.getItem('core_migration_locale') as Locale | null;
-    const validLocales: Locale[] = ['en', 'mk', 'sr', 'el', 'ro'];
+    const validLocales: Locale[] = ['en', 'mk', 'sr', 'el', 'ro', 'bg', 'be', 'bs', 'tr', 'hr', 'sl', 'sk'];
     if (savedLocale && validLocales.includes(savedLocale)) {
       setLocaleState(savedLocale);
       return;
@@ -51,6 +51,34 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
       if (cleanLang.startsWith('el') || cleanLang.startsWith('gr')) {
         setLocale('el');
+        return;
+      }
+      if (cleanLang.startsWith('bg')) {
+        setLocale('bg');
+        return;
+      }
+      if (cleanLang.startsWith('be')) {
+        setLocale('be');
+        return;
+      }
+      if (cleanLang.startsWith('bs')) {
+        setLocale('bs');
+        return;
+      }
+      if (cleanLang.startsWith('tr')) {
+        setLocale('tr');
+        return;
+      }
+      if (cleanLang.startsWith('hr')) {
+        setLocale('hr');
+        return;
+      }
+      if (cleanLang.startsWith('sl')) {
+        setLocale('sl');
+        return;
+      }
+      if (cleanLang.startsWith('sk')) {
+        setLocale('sk');
         return;
       }
     }
@@ -96,6 +124,22 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             targetLocale = 'ro'; // Romania -> Romanian
           } else if (code === 'GR' || code === 'CY') {
             targetLocale = 'el'; // Greece, Cyprus -> Greek
+          } else if (code === 'BG') {
+            targetLocale = 'bg'; // Bulgaria -> Bulgarian
+          } else if (code === 'BY') {
+            targetLocale = 'be'; // Belarus -> Belarusian
+          } else if (code === 'BA') {
+            targetLocale = 'bs'; // Bosnia and Herzegovina -> Bosnian
+          } else if (code === 'TR') {
+            targetLocale = 'tr'; // Turkey -> Turkish
+          } else if (code === 'HR') {
+            targetLocale = 'hr'; // Croatia -> Croatian
+          } else if (code === 'SI') {
+            targetLocale = 'sl'; // Slovenia -> Slovenian
+          } else if (code === 'SK') {
+            targetLocale = 'sk'; // Slovakia -> Slovak
+          } else if (code === 'MD') {
+            targetLocale = 'ro'; // Moldova -> Romanian
           }
 
           setLocale(targetLocale);

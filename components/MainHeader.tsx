@@ -17,7 +17,14 @@ const LANGUAGES = [
   { code: 'mk', name: 'Macedonian', emoji: '🇲🇰' },
   { code: 'sr', name: 'Serbian', emoji: '🇷🇸' },
   { code: 'el', name: 'Greek', emoji: '🇬🇷' },
-  { code: 'ro', name: 'Romanian', emoji: '🇷🇴' }
+  { code: 'ro', name: 'Romanian', emoji: '🇷🇴' },
+  { code: 'bg', name: 'Bulgarian', emoji: '🇧🇬' },
+  { code: 'be', name: 'Belarusian', emoji: '🇧🇾' },
+  { code: 'bs', name: 'Bosnian', emoji: '🇧🇦' },
+  { code: 'tr', name: 'Turkish', emoji: '🇹🇷' },
+  { code: 'hr', name: 'Croatian', emoji: '🇭🇷' },
+  { code: 'sl', name: 'Slovenian', emoji: '🇸🇮' },
+  { code: 'sk', name: 'Slovak', emoji: '🇸🇰' }
 ] as const;
 
 function HeaderDropdown({ label, items, href }: { label: string; items: DropdownItem[]; href?: string }) {
