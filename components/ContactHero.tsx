@@ -5,7 +5,7 @@ import { useLanguage } from '@/context/LanguageContext';
 
 export default function ContactHero() {
   const { t } = useLanguage();
-  const text = t("Contact Us");
+  const text = t("Let's Talk");
   const spaceIndex = text.lastIndexOf(" ");
   const firstPart = spaceIndex !== -1 ? text.substring(0, spaceIndex) : text;
   const secondPart = spaceIndex !== -1 ? text.substring(spaceIndex + 1) : "";
@@ -15,12 +15,12 @@ export default function ContactHero() {
       <div className="absolute inset-0">
         <Image
           src="https://images.pexels.com/photos/888276/pexels-photo-888276.jpeg"
-          alt={t("Contact Us")}
+          alt={t("Let's Talk")}
           fill sizes="100vw"
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-linear-to-t from-black/50 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/30 to-transparent" />
       </div>
       <LPattern />
       <div className="absolute bottom-16 md:bottom-22 left-6 md:left-24 z-20 text-white max-w-2xl">
@@ -30,6 +30,9 @@ export default function ContactHero() {
         >
           {firstPart} {secondPart && <span className="italic">{secondPart}</span>}
         </h1>
+        <p className="mt-5 text-sm md:text-lg text-gray-200 drop-shadow-md max-w-xl">
+          {t("Whether you're an employer seeking workforce deployment or a professional exploring international career opportunities, our team is ready to help.")}
+        </p>
       </div>
     </div>
   );

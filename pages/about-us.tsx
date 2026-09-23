@@ -3,6 +3,8 @@ import AboutHero from "@/components/AboutHero";
 import AboutIntro from "@/components/AboutIntro";
 import AboutServices from "@/components/AboutServices";
 import AboutValues from "@/components/AboutValues";
+import DeploymentInfrastructure from "@/components/DeploymentInfrastructure";
+import RegisteredOffice from "@/components/RegisteredOffice";
 import MobileAppSection from "@/components/MobileAppSection";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -15,7 +17,7 @@ export default function AboutUs() {
         <title>{t("About Us - Core Migration")}</title>
         <meta
           name="description"
-          content={t("Discover Core Migration — a premier international recruitment agency connecting exceptional talent with visionary employers across 30+ countries.")}
+          content={t("Core Migration is an international workforce deployment specialist connecting employers with qualified manpower from South Asia.")}
         />
       </Head>
       <main className="min-h-screen bg-white">
@@ -34,10 +36,22 @@ export default function AboutUs() {
         </div>
 
         <div data-aos="fade-up">
-          <MobileAppSection />
+          <DeploymentInfrastructure />
         </div>
 
-        <div data-aos="fade-up"></div>
+        <div data-aos="fade-up">
+          <RegisteredOffice />
+        </div>
+
+        <div data-aos="fade-up">
+          <MobileAppSection
+            headline="Partner with"
+            headlineAccent="Core Migration"
+            description="Whether you are hiring at scale or seeking your next international role, our team is ready to guide you through every step."
+            primaryCta={{ label: "Contact Our Recruitment Team", href: "/contact-us" }}
+            secondaryCta={{ label: "View Available Vacancies", href: "/vacancies" }}
+          />
+        </div>
       </main>
     </>
   );

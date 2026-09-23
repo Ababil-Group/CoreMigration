@@ -1,6 +1,5 @@
 import {
   MapPinIcon,
-  PhoneIcon,
   EnvelopeIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
@@ -20,7 +19,7 @@ export default function ContactFormSection() {
               </h2>
               <p className="text-gray-600 leading-relaxed">
                 {t(
-                  "Whether you're looking for top talent or your next career opportunity, our dedicated team is ready to assist you. Drop us a line or call us directly.",
+                  "Whether you're an employer seeking workforce deployment or a professional exploring international career opportunities, our team is ready to help.",
                 )}
               </p>
             </div>
@@ -32,24 +31,10 @@ export default function ContactFormSection() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900">
-                    {t("Registered Office (UK)")}
+                    {t("Registered Office")}
                   </h3>
                   <p className="text-gray-600 mt-1">
                     176 Crossbank Street, Oldham, England, OL8 1HE
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="bg-[#E5F5EF] p-3 rounded-full shrink-0">
-                  <MapPinIcon className="w-6 h-6 text-[#008F5D]" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900">
-                    {t("Corporate Office (UAE)")}
-                  </h3>
-                  <p className="text-gray-600 mt-1">
-                    Level 23, Boulevard Plaza 2 Sheikh Mohammed bin Rashid
-                    Boulevard Dubai, United Arab Emirates
                   </p>
                 </div>
               </div>
@@ -72,7 +57,7 @@ export default function ContactFormSection() {
 
           <div className="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-8 border border-gray-100">
             <h3 className="text-2xl font-bold text-gray-900 mb-6">
-              {t("Send a Message")}
+              {t("Send Inquiry to Core Migration")}
             </h3>
             <form
               action="https://formsubmit.co/9eb913914642425af3ecb03929005b59"
@@ -90,6 +75,23 @@ export default function ContactFormSection() {
                 name="_next"
                 value="https://coremigration.eu/"
               />
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="role"
+                  className="block text-sm font-medium text-gray-700">
+                  {t("I am an:")}
+                </label>
+                <select
+                  id="role"
+                  name="role"
+                  required
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#008F5D] focus:border-[#008F5D] outline-none transition-colors bg-white">
+                  <option value="Employer">{t("Employer")}</option>
+                  <option value="Candidate">{t("Candidate")}</option>
+                  <option value="Processing Partner">{t("Processing Partner")}</option>
+                </select>
+              </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
@@ -125,36 +127,68 @@ export default function ContactFormSection() {
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-700">
-                  {t("Email Address")}
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#008F5D] focus:border-[#008F5D] outline-none transition-colors"
-                  placeholder="john@example.com"
-                />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700">
+                    {t("Email Address")}
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#008F5D] focus:border-[#008F5D] outline-none transition-colors"
+                    placeholder="john@example.com"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label
+                    htmlFor="phone"
+                    className="block text-sm font-medium text-gray-700">
+                    {t("Phone Number/WhatsApp (optional)")}
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#008F5D] focus:border-[#008F5D] outline-none transition-colors"
+                  />
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-medium text-gray-700">
-                  {t("Subject")}
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  required
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#008F5D] focus:border-[#008F5D] outline-none transition-colors"
-                  placeholder={t("How can we help?")}
-                />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="companyOrProfession"
+                    className="block text-sm font-medium text-gray-700">
+                    {t("Company Name / Profession")}
+                  </label>
+                  <input
+                    type="text"
+                    id="companyOrProfession"
+                    name="companyOrProfession"
+                    required
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#008F5D] focus:border-[#008F5D] outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label
+                    htmlFor="destinationCountry"
+                    className="block text-sm font-medium text-gray-700">
+                    {t("Destination Country of Interest")}
+                  </label>
+                  <input
+                    type="text"
+                    id="destinationCountry"
+                    name="destinationCountry"
+                    required
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#008F5D] focus:border-[#008F5D] outline-none transition-colors"
+                  />
+                </div>
               </div>
 
               <div className="space-y-2">
@@ -175,7 +209,7 @@ export default function ContactFormSection() {
               <button
                 type="submit"
                 className="w-full bg-[#008F5D] hover:bg-[#00744B] text-white font-semibold py-3 px-6 rounded-lg transition-colors">
-                {t("Send Message")}
+                {t("Send Inquiry to Core Migration")}
               </button>
             </form>
           </div>

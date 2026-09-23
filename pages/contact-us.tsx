@@ -1,15 +1,18 @@
 import Head from "next/head";
 import ContactHero from "@/components/ContactHero";
 import ContactFormSection from "@/components/ContactFormSection";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ContactUs() {
+  const { t } = useLanguage();
+
   return (
     <>
       <Head>
-        <title>Contact Us - Core Migration</title>
+        <title>{t("Contact Us - Core Migration")}</title>
         <meta
           name="description"
-          content="Get in touch with Core Migration to learn more about our international recruitment services and employment solutions."
+          content={t("Whether you're an employer seeking workforce deployment or a professional exploring international career opportunities, our team is ready to help.")}
         />
       </Head>
       <main className="min-h-screen bg-white">

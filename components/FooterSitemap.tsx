@@ -12,33 +12,21 @@ type SitemapColumn = {
 
 const sitemapData: SitemapColumn[] = [
   {
-    title: "Hire Manpower",
+    title: "Our Solutions",
     links: [
-      { text: "Direct Recruitment", href: "/hire-manpower/direct-recruitment" },
-      { text: "Bulk Deployments", href: "/hire-manpower/bulk-deployments" },
+      { text: "Direct & Specialist Recruitment", href: "/our-solutions/direct-specialist-recruitment" },
+      { text: "Bulk Mobilization", href: "/our-solutions/bulk-mobilization" },
+      { text: "Overseas Processing", href: "/our-solutions/overseas-processing" },
     ],
     subsections: [],
   },
   {
-    title: "Our Services",
+    title: "Industries & Coverage",
     links: [
-      {
-        text: "Overseas Recruitment",
-        href: "/our-services/overseas-recruitment",
-      },
-      {
-        text: "Specialized Headhunting",
-        href: "/our-services/specialized-headhunting",
-      },
-      { text: "Visa Processing", href: "/our-services/visa-processing" },
-      {
-        text: "Pre-Departure Orientation",
-        href: "/our-services/pre-departure-orientation",
-      },
-      {
-        text: "Document Attestation",
-        href: "/our-services/document-attestation",
-      },
+      { text: "Industries", href: "/industries" },
+      { text: "Middle East (GCC)", href: "/regional-coverage/middle-east" },
+      { text: "United Kingdom", href: "/regional-coverage/united-kingdom" },
+      { text: "Europe", href: "/regional-coverage/europe" },
     ],
     subsections: [],
   },
@@ -48,7 +36,8 @@ const sitemapData: SitemapColumn[] = [
       { text: "Home", href: "/" },
       { text: "About Us", href: "/about-us" },
       { text: "Vacancies", href: "/vacancies" },
-      { text: "Success Stories", href: "/success-stories" },
+      { text: "Register as a Candidate", href: "/vacancies/register" },
+      { text: "How We Deliver", href: "/how-we-deliver" },
       { text: "Contact Us", href: "/contact-us" },
     ],
     subsections: [],
@@ -101,7 +90,7 @@ const FooterSitemap = () => {
                 </p>
                 <div>
                   <p className="text-[#888888] text-[13px] font-medium font-semibold">
-                    {t("Registered Office (UK):")}
+                    {t("Registered Office:")}
                   </p>
                   <p className="text-[#888888] text-[13px] font-medium leading-relaxed">
                     176 Crossbank Street
@@ -113,15 +102,13 @@ const FooterSitemap = () => {
                 </div>
                 <div>
                   <p className="text-[#888888] text-[13px] font-medium font-semibold">
-                    {t("Corporate Office (UAE):")}
+                    {t("Email:")}
                   </p>
-                  <p className="text-[#888888] text-[13px] font-medium leading-relaxed">
-                    Level 23, Boulevard Plaza 2
-                    <br />
-                    Sheikh Mohammed bin Rashid Boulevard
-                    <br />
-                    Dubai, United Arab Emirates
-                  </p>
+                  <a
+                    href="mailto:info@coremigration.eu"
+                    className="text-[#888888] text-[13px] font-medium leading-relaxed hover:text-[#006A80] transition-colors">
+                    info@coremigration.eu
+                  </a>
                 </div>
               </div>
             ) : (

@@ -19,7 +19,7 @@ interface ServicesHeroProps {
 export default function ServicesHero({ title, titleAccent, subtitle, image, breadcrumbs }: ServicesHeroProps) {
     const defaultBreadcrumbs: BreadcrumbItem[] = [
         { label: 'Home', href: '/' },
-        { label: 'Our Services', href: '/our-services' },
+        { label: 'Our Solutions', href: '/our-solutions' },
     ];
 
     const crumbs = breadcrumbs || defaultBreadcrumbs;

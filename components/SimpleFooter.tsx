@@ -9,7 +9,7 @@ const SimpleFooter = () => {
       <SocialLinks className="text-[#A5A5A5]" iconClassName="w-5 h-5 hover:text-[#006A80] transition-colors" />
 
       <div className="flex flex-wrap justify-center items-center gap-x-2 gap-y-3 text-[13px] text-[#A5A5A5] font-medium">
-        <Link href="#" className="hover:text-[#006A80] transition-colors whitespace-nowrap">Contact Us</Link>
+        <Link href="/contact-us" className="hover:text-[#006A80] transition-colors whitespace-nowrap">Contact Us</Link>
         <span className="text-gray-300">|</span>
         <Link href="#" className="hover:text-[#006A80] transition-colors whitespace-nowrap">Whistleblowing</Link>
         <span className="text-gray-300">|</span>

@@ -127,31 +127,38 @@ export default function MainHeader() {
                 {/* Main Navigation (Desktop) */}
                 <nav className="flex items-center space-x-6">
                     {SHOW_FULL_NAV && (
-                        <>
-                            <HeaderDropdown label="Hire Manpower" href="/hire-manpower" items={[
-                                { label: 'Direct Recruitment', href: '/hire-manpower/direct-recruitment' },
-                                { label: 'Bulk Deployments', href: '/hire-manpower/bulk-deployments' }
-                            ]} />
-                            <HeaderDropdown label="Our Services" href="/our-services" items={[
-                                { label: 'Overseas Recruitment', href: '/our-services/overseas-recruitment' },
-                                { label: 'Specialized Headhunting', href: '/our-services/specialized-headhunting' },
-                                { label: 'Visa Processing', href: '/our-services/visa-processing' },
-                                { label: 'Pre-Departure Orientation', href: '/our-services/pre-departure-orientation' },
-                                { label: 'Document Attestation', href: '/our-services/document-attestation' }
-                            ]} />
-                        </>
-                    )}
-                    <Link href="/success-stories" className="font-bold text-sm tracking-tight text-[#5A4125] hover:text-brand-dark-border">
-                        {t("Success Stories")}
-                    </Link>
-                    <Link href="/vacancies" className="font-bold text-sm tracking-tight text-[#5A4125] hover:text-brand-dark-border">
-                        {t("Vacancies")}
-                    </Link>
-                    {SHOW_FULL_NAV && (
                         <Link href="/about-us" className="font-bold text-sm tracking-tight text-[#5A4125] hover:text-brand-dark-border">
                             {t("About Us")}
                         </Link>
                     )}
+                    {SHOW_FULL_NAV && (
+                        <>
+                            <HeaderDropdown label="Our Solutions" href="/our-solutions" items={[
+                                { label: 'Direct & Specialist Recruitment', href: '/our-solutions/direct-specialist-recruitment' },
+                                { label: 'Bulk Mobilization', href: '/our-solutions/bulk-mobilization' },
+                                { label: 'Overseas Processing', href: '/our-solutions/overseas-processing' }
+                            ]} />
+                            <HeaderDropdown label="Industries" href="/industries" items={[
+                                { label: 'Heavy Construction & Infrastructure', href: '/industries#heavy-construction-infrastructure' },
+                                { label: 'Healthcare & Life Sciences', href: '/industries#healthcare-life-sciences' },
+                                { label: 'Oil, Gas & Energy', href: '/industries#oil-gas-energy' },
+                                { label: 'Hospitality & Catering', href: '/industries#hospitality-catering' },
+                                { label: 'Facility Management & Logistics', href: '/industries#facility-management-logistics' }
+                            ]} />
+                            <HeaderDropdown label="Regional Coverage" href="/regional-coverage" items={[
+                                { label: 'Middle East (GCC)', href: '/regional-coverage/middle-east' },
+                                { label: 'United Kingdom', href: '/regional-coverage/united-kingdom' },
+                                { label: 'Europe', href: '/regional-coverage/europe' }
+                            ]} />
+                        </>
+                    )}
+                    <HeaderDropdown label="Vacancies" href="/vacancies" items={[
+                        { label: 'Browse Roles', href: '/vacancies' },
+                        { label: 'Register as a Candidate', href: '/vacancies/register' }
+                    ]} />
+                    <Link href="/how-we-deliver" className="font-bold text-sm tracking-tight text-[#5A4125] hover:text-brand-dark-border">
+                        {t("How We Deliver")}
+                    </Link>
                     <Link href="/contact-us" className="font-bold text-sm tracking-tight text-[#5A4125] hover:text-brand-dark-border">
                         {t("Contact Us")}
                     </Link>
@@ -220,36 +227,43 @@ export default function MainHeader() {
                     {/* Menu Items */}
                     <div className="flex flex-col w-full pb-10">
                         {SHOW_FULL_NAV && (
-                            <>
-                                <MobileHeaderDropdown label="Hire Manpower" onClose={() => setIsMobileMenuOpen(false)} items={[
-                                    { label: 'Direct Recruitment', href: '/hire-manpower/direct-recruitment' },
-                                    { label: 'Bulk Deployments', href: '/hire-manpower/bulk-deployments' }
-                                ]} />
-                                <MobileHeaderDropdown
-                                    label="Our Services"
-                                    defaultOpen={true}
-                                    onClose={() => setIsMobileMenuOpen(false)}
-                                    items={[
-                                        { label: 'Overseas Recruitment', href: '/our-services/overseas-recruitment' },
-                                        { label: 'Specialized Headhunting', href: '/our-services/specialized-headhunting' },
-                                        { label: 'Visa Processing', href: '/our-services/visa-processing' },
-                                        { label: 'Pre-Departure Orientation', href: '/our-services/pre-departure-orientation' },
-                                        { label: 'Document Attestation', href: '/our-services/document-attestation' }
-                                    ]}
-                                />
-                            </>
-                        )}
-                        <Link href="/success-stories" className="px-6 py-4 text-[16px] font-bold text-[#5A4125] border-b border-[#5A4125]/20 w-full text-left hover:bg-[#5A4125]/5 hover:text-brand-dark-border transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
-                            {t("Success Stories")}
-                        </Link>
-                        <Link href="/vacancies" className="px-6 py-4 text-[16px] font-bold text-[#5A4125] border-b border-[#5A4125]/20 w-full text-left hover:bg-[#5A4125]/5 hover:text-brand-dark-border transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
-                            {t("Vacancies")}
-                        </Link>
-                        {SHOW_FULL_NAV && (
                             <Link href="/about-us" className="px-6 py-4 text-[16px] font-bold text-[#5A4125] border-b border-[#5A4125]/20 w-full text-left hover:bg-[#5A4125]/5 hover:text-brand-dark-border transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
                                 {t("About Us")}
                             </Link>
                         )}
+                        {SHOW_FULL_NAV && (
+                            <>
+                                <MobileHeaderDropdown
+                                    label="Our Solutions"
+                                    defaultOpen={true}
+                                    onClose={() => setIsMobileMenuOpen(false)}
+                                    items={[
+                                        { label: 'Direct & Specialist Recruitment', href: '/our-solutions/direct-specialist-recruitment' },
+                                        { label: 'Bulk Mobilization', href: '/our-solutions/bulk-mobilization' },
+                                        { label: 'Overseas Processing', href: '/our-solutions/overseas-processing' }
+                                    ]}
+                                />
+                                <MobileHeaderDropdown label="Industries" onClose={() => setIsMobileMenuOpen(false)} items={[
+                                    { label: 'Heavy Construction & Infrastructure', href: '/industries#heavy-construction-infrastructure' },
+                                    { label: 'Healthcare & Life Sciences', href: '/industries#healthcare-life-sciences' },
+                                    { label: 'Oil, Gas & Energy', href: '/industries#oil-gas-energy' },
+                                    { label: 'Hospitality & Catering', href: '/industries#hospitality-catering' },
+                                    { label: 'Facility Management & Logistics', href: '/industries#facility-management-logistics' }
+                                ]} />
+                                <MobileHeaderDropdown label="Regional Coverage" onClose={() => setIsMobileMenuOpen(false)} items={[
+                                    { label: 'Middle East (GCC)', href: '/regional-coverage/middle-east' },
+                                    { label: 'United Kingdom', href: '/regional-coverage/united-kingdom' },
+                                    { label: 'Europe', href: '/regional-coverage/europe' }
+                                ]} />
+                            </>
+                        )}
+                        <MobileHeaderDropdown label="Vacancies" onClose={() => setIsMobileMenuOpen(false)} items={[
+                            { label: 'Browse Roles', href: '/vacancies' },
+                            { label: 'Register as a Candidate', href: '/vacancies/register' }
+                        ]} />
+                        <Link href="/how-we-deliver" className="px-6 py-4 text-[16px] font-bold text-[#5A4125] border-b border-[#5A4125]/20 w-full text-left hover:bg-[#5A4125]/5 hover:text-brand-dark-border transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
+                            {t("How We Deliver")}
+                        </Link>
                         <Link href="/contact-us" className="px-6 py-4 text-[16px] font-bold text-[#5A4125] border-b border-[#5A4125]/20 w-full text-left hover:bg-[#5A4125]/5 hover:text-brand-dark-border transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
                             {t("Contact Us")}
                         </Link>

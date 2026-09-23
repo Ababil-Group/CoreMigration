@@ -1,91 +1,75 @@
 import React from "react";
-import Image from "next/image";
-import Link from "next/link";
+import {
+  GlobeAltIcon,
+  CheckBadgeIcon,
+  DocumentCheckIcon,
+  Cog6ToothIcon,
+  UserGroupIcon,
+  ChartBarIcon,
+} from "@heroicons/react/24/outline";
+import { useLanguage } from "@/context/LanguageContext";
 
-const services = [
+const reasons = [
   {
-    watermark: "Our Core Services",
-    title: "Overseas Recruitment",
-    description:
-      "Core Migration’s flagship manpower division provides skilled, semi-skilled, and unskilled workforce solutions across construction, healthcare, energy, and facility management sectors. We source, screen, trade-test, and deploy qualified talent from South Asia, ensuring full compliance with medical, legal, and embassy requirements. ",
-    image: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
-    link: "/our-services/overseas-recruitment",
+    icon: GlobeAltIcon,
+    title: "Deep South Asian Talent Access",
+    description: "Established sourcing channels across Bangladesh, India, Nepal, and Sri Lanka.",
   },
   {
-    watermark: "Precision leadership",
-    title: "Specialized Headhunting",
-    description:
-      "Our executive search team delivers targeted international recruitment for senior-level professionals, including engineers, healthcare administrators, and project leaders. We identify and connect highly specialized talent capable of driving complex global projects.",
-    image: "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
-    link: "/our-services/specialized-headhunting",
+    icon: CheckBadgeIcon,
+    title: "Trade-Tested Candidates",
+    description: "Rigorous skills assessment, interviews, and medical clearance before shortlisting.",
   },
   {
-    watermark: "Streamlined bureaucracy",
-    title: "Visa & Emigration",
-    description:
-      "We simplify complex international recruitment processes by managing the entire documentation journey. Our in-house team handles Wafid/GAMCA medical coordination, visa stamping, embassy approvals, and emigration clearances (including BMET requirements), ensuring a seamless experience. ",
-    image: "https://images.pexels.com/photos/3184357/pexels-photo-3184357.jpeg",
-    link: "/our-services/visa-processing",
+    icon: DocumentCheckIcon,
+    title: "Full Documentation Handling",
+    description: "Attestation, visa processing, emigration clearance, and legal compliance managed in-house.",
   },
   {
-    watermark: "Prepared from day one",
-    title: "Pre-Departure Training",
-    description:
-      "Every candidate undergoes structured orientation programs covering cultural awareness, workplace safety, legal compliance, and destination-specific guidance. This ensures a smooth adaptation and immediate productivity upon deployment.",
-    image: "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
-    link: "/our-services/pre-departure-orientation",
+    icon: Cog6ToothIcon,
+    title: "Industry-Specific Expertise",
+    description: "Specialized recruitment across construction, healthcare, hospitality, energy, and manufacturing.",
+  },
+  {
+    icon: UserGroupIcon,
+    title: "Single Point of Contact",
+    description: "Dedicated account coordination for employers managing interviews and large-scale hiring.",
+  },
+  {
+    icon: ChartBarIcon,
+    title: "Scalable Delivery",
+    description: "Structured to handle both individual specialist placements and large mobilization campaigns.",
   },
 ];
 
 export default function AboutServices() {
+  const { t } = useLanguage();
+
   return (
-    <section className="bg-[#f7f5f2]">
-      {services.map((service, index) => {
-        const isReversed = index % 2 !== 0;
-        return (
-          <div
-            key={index}
-            className={`flex flex-col ${isReversed ? "md:flex-row-reverse" : "md:flex-row"} min-h-100 md:min-h-125`}
-            data-aos="fade-up">
-            {/* Image Half */}
-            <div className="relative w-full md:w-1/2 h-72 md:h-auto">
-              <Image
-                src={service.image}
-                alt={service.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-              />
+    <section className="bg-[#f7f5f2] py-20 md:py-28">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
+        <div className="mb-12 max-w-3xl" data-aos="fade-up">
+          <h2
+            className="text-3xl md:text-4xl text-brand-dark font-light mb-4"
+            style={{ fontFamily: "var(--font-playfair-display), serif" }}>
+            {t("Why Employers and Candidates")}{" "}
+            <span className="italic font-bold">{t("Choose Core Migration")}</span>
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {reasons.map((reason, i) => (
+            <div
+              key={reason.title}
+              className="bg-white p-8 border border-gray-100"
+              data-aos="fade-up"
+              data-aos-delay={(i % 3) * 100}>
+              <reason.icon className="w-9 h-9 text-brand-primary mb-5" />
+              <h3 className="text-lg font-bold text-brand-dark mb-3">{t(reason.title)}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">{t(reason.description)}</p>
             </div>
-
-            {/* Text Half */}
-            <div className="relative w-full md:w-1/2 flex items-center overflow-hidden">
-              {/* Watermark text */}
-              <div
-                className="absolute top-6 md:top-10 left-6 md:left-12 right-6 text-6xl md:text-7xl lg:text-8xl font-light text-gray-200/60 leading-tight pointer-events-none select-none"
-                style={{ fontFamily: "var(--font-playfair-display), serif" }}>
-                {service.watermark}
-              </div>
-
-              <div className="relative z-10 px-8 md:px-12 lg:px-16 py-12 md:py-16">
-                <h3
-                  className="text-2xl md:text-3xl text-brand-dark font-bold mb-6"
-                  style={{ fontFamily: "var(--font-playfair-display), serif" }}>
-                  {service.title}
-                </h3>
-                <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-8">
-                  {service.description}
-                </p>
-                <Link
-                  href={service.link}
-                  className="inline-block bg-brand-primary text-white px-8 py-3.5 text-xs font-bold tracking-widest uppercase hover:bg-brand-primary transition-colors">
-                  DISCOVER MORE
-                </Link>
-              </div>
-            </div>
-          </div>
-        );
-      })}
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
